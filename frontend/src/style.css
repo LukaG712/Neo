@@ -1899,3 +1899,591 @@ input[type="color"] {
     padding: 10px 16px;
   }
 }
+
+/* ==================================================================
+   Motion + polish layer
+   Rules: fast, hard, mechanical. Nothing eases softly or blurs.
+   ================================================================== */
+:root {
+  --snap: cubic-bezier(0.2, 0, 0, 1);
+  --t-fast: 80ms;
+  --t-mid: 160ms;
+}
+
+/* --- Page load: headline slams in line by line (the one big moment) --- */
+@keyframes slam {
+  from {
+    transform: translateY(0.5em);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 0 -0.2em 0);
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes drop-in {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes rise-in {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes stamp {
+  0% {
+    transform: translate(10px, 10px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes flash {
+  from {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.welcome h1 {
+  animation: slam 420ms var(--snap) both;
+}
+.welcome h1 em {
+  animation: slam 420ms var(--snap) 140ms both;
+}
+.welcome-copy {
+  animation: wipe 500ms var(--snap) 380ms both;
+}
+.starter-card {
+  animation: stamp 220ms var(--snap) 560ms both;
+}
+.privacy-note {
+  animation: rise-in 240ms var(--snap) 720ms both;
+}
+.playground-header h1,
+.tools-header h1 {
+  animation: slam 380ms var(--snap) both;
+}
+.playground-header h1 em,
+.tools-header h1 em {
+  animation: slam 380ms var(--snap) 120ms both;
+}
+.playground-header p,
+.tools-header p {
+  animation: wipe 420ms var(--snap) 300ms both;
+}
+.control-card,
+.tool-card {
+  animation: rise-in 260ms var(--snap) 320ms both;
+}
+.control-card + .control-card,
+.tool-card + .tool-card {
+  animation-delay: 400ms;
+}
+.result-card {
+  animation: stamp 260ms var(--snap) both;
+}
+.result-card:nth-child(2) {
+  animation-delay: 90ms;
+}
+.result-card:nth-child(3) {
+  animation-delay: 180ms;
+}
+.result-card:nth-child(4) {
+  animation-delay: 270ms;
+}
+.tool-answer {
+  animation: stamp 260ms var(--snap) both;
+}
+
+/* --- Topbar: nav underline slides, tabs press --- */
+.view-switch button,
+.language-switch button,
+.icon-btn,
+.mega-tile,
+.model-option,
+.compare-btn,
+.tool-run,
+.send-btn,
+.new-chat,
+.file-add,
+.provider-picker,
+.model-picker,
+.composer-file-btn,
+.composer-mic-btn {
+  transition:
+    background var(--t-fast) linear,
+    color var(--t-fast) linear,
+    transform var(--t-fast) var(--snap),
+    box-shadow var(--t-fast) var(--snap);
+}
+.view-switch button {
+  position: relative;
+}
+.view-switch button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-mid) var(--snap);
+}
+.view-switch button:hover::after {
+  transform: scaleX(1);
+}
+.view-switch button.active::after {
+  transform: scaleX(1);
+}
+.view-switch .tab-caret {
+  transition: transform var(--t-mid) var(--snap);
+}
+.topbar-logo {
+  transition: background var(--t-fast) linear;
+}
+.topbar-logo:hover {
+  background: var(--accent);
+}
+.topbar-logo:hover .brand-symbol {
+  animation: spin-step 400ms steps(4) both;
+  background: var(--accent-ink);
+}
+@keyframes spin-step {
+  to {
+    transform: rotate(180deg);
+  }
+}
+
+/* --- Hard-shadow lift on interactive blocks, press sinks back in --- */
+.compare-btn:hover:not(:disabled),
+.tool-run:hover:not(:disabled),
+.new-chat:hover,
+.send-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+.compare-btn:active:not(:disabled),
+.tool-run:active:not(:disabled),
+.new-chat:active,
+.send-btn:active:not(:disabled),
+.btn-save:active,
+.settings-actions button:active,
+.rerun-btn:active {
+  transform: translate(0, 0);
+  box-shadow: 0 0 0 var(--accent);
+}
+.model-option:hover {
+  transform: translateX(4px);
+}
+.model-option.picked {
+  animation: flash 200ms linear;
+}
+.mega-tile:hover {
+  transform: translateY(-2px);
+}
+.mega-tile:active,
+.icon-btn:active:not(:disabled),
+.view-switch button:active {
+  transform: translateY(1px);
+}
+.starter-card {
+  transition:
+    transform var(--t-fast) var(--snap),
+    box-shadow var(--t-fast) var(--snap);
+}
+.starter-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--accent);
+}
+
+/* --- Menus open with a hard drop, not a fade --- */
+.mega-panel {
+  animation: drop-in var(--t-mid) var(--snap);
+}
+.mega-backdrop {
+  animation: backdrop-in var(--t-mid) linear;
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+.mega-tile {
+  animation: rise-in 220ms var(--snap) both;
+}
+.mega-tile:nth-child(2) {
+  animation-delay: 50ms;
+}
+.mega-tile:nth-child(3) {
+  animation-delay: 100ms;
+}
+.conversation-row {
+  animation: rise-in 180ms var(--snap) both;
+}
+.conversation-row:nth-child(2) {
+  animation-delay: 30ms;
+}
+.conversation-row:nth-child(3) {
+  animation-delay: 60ms;
+}
+.conversation-row:nth-child(4) {
+  animation-delay: 90ms;
+}
+.conversation-row:nth-child(n + 5) {
+  animation-delay: 120ms;
+}
+.presets-menu,
+.tags-menu,
+.prompts-menu,
+.bookmarks-menu,
+.model-menu {
+  animation: drop-in var(--t-mid) var(--snap);
+}
+.model-menu {
+  animation-name: rise-in;
+}
+.settings-modal-overlay {
+  animation: backdrop-in var(--t-mid) linear;
+}
+.settings-modal {
+  animation: stamp 220ms var(--snap);
+}
+.settings-modal-overlay .settings-modal {
+  transform-origin: center;
+}
+
+/* --- Messages --- */
+.message {
+  animation: rise-in 240ms var(--snap) both;
+}
+.message.user .message-text {
+  position: relative;
+}
+.message.assistant .message-avatar {
+  animation: stamp 260ms var(--snap) both;
+}
+.message-text.markdown-body > :last-child::after {
+  content: none;
+}
+/* streaming cursor: the live assistant bubble is the last message while typing */
+.chat-content
+  > .message.assistant:last-of-type
+  .markdown-body
+  > :last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: var(--accent);
+  animation: caret 0.9s steps(1) infinite;
+}
+.error-banner {
+  animation: shake 320ms steps(6) both;
+}
+@keyframes shake {
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: none;
+  }
+}
+.message-actions {
+  transition: opacity var(--t-fast) linear;
+}
+.message-action-btn,
+.message-delete-btn {
+  transition:
+    background var(--t-fast) linear,
+    color var(--t-fast) linear;
+}
+
+/* --- Status: connected light pulses like a hardware LED --- */
+.status-pill.connected i,
+.engine-card.online .engine-dot,
+.model-dot,
+.local-indicator span {
+  animation: led 2.4s steps(1) infinite;
+}
+@keyframes led {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  71%,
+  100% {
+    opacity: 0.25;
+  }
+}
+.status-pill:not(.connected) i {
+  animation: none;
+}
+
+/* --- Composer: focus bar, send arrow nudges when ready --- */
+.composer {
+  transition: outline-offset var(--t-fast) var(--snap);
+}
+.composer:focus-within {
+  outline-offset: 4px;
+}
+.send-btn:not(:disabled) svg {
+  transition: transform var(--t-mid) var(--snap);
+}
+.send-btn:hover:not(:disabled) svg {
+  transform: translate(2px, -2px);
+}
+.file-attachment-chip {
+  animation: stamp 180ms var(--snap) both;
+}
+
+/* --- Tags / chips --- */
+.tag-chip {
+  transition:
+    background var(--t-fast) linear,
+    transform var(--t-fast) var(--snap);
+}
+.tag-chip:hover {
+  transform: translateY(-2px);
+}
+
+/* --- Skeleton / busy states (mechanical stripes) --- */
+.button-spinner {
+  animation: turn 0.8s steps(8) infinite;
+}
+.sidebar-empty:empty,
+.summarizing-label {
+  animation: caret 1s steps(1) infinite;
+}
+.compare-btn:disabled .button-spinner {
+  opacity: 1;
+}
+
+/* --- Missing polish --- */
+/* scrollbars: chunky, square */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) var(--bg);
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-left: 1px solid var(--line-soft);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* links, kbd, code everywhere */
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+a:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+kbd {
+  font-family: var(--mono);
+}
+
+/* inputs: hard focus shadow, readonly/disabled look */
+input:disabled,
+textarea:disabled,
+select:disabled {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg) 0 6px,
+    var(--subtle) 6px 12px
+  );
+  cursor: not-allowed;
+}
+.composer > textarea:disabled {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg) 0 8px,
+    var(--subtle) 8px 16px
+  );
+}
+select {
+  appearance: none;
+  padding-right: 30px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position:
+    calc(100% - 17px) 55%,
+    calc(100% - 12px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+input[type="range"] {
+  height: 20px;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--ink);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  margin-top: -7px;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  background: var(--ink);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 16px;
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* tooltips for icon buttons (uses existing title text via aria-label) */
+.topbar-right .icon-btn {
+  position: relative;
+}
+.topbar-right .icon-btn[title]:hover::before {
+  content: attr(title);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 50;
+  padding: 3px 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: drop-in var(--t-fast) var(--snap);
+}
+
+/* empty states get a striped placeholder so they read as intentional */
+.sidebar-empty,
+.presets-empty,
+.prompts-empty,
+.bookmarks-empty,
+.no-models,
+.stats-empty,
+.summary-empty {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 10px,
+    var(--subtle) 10px 20px
+  );
+}
+.tool-empty {
+  margin-top: 12px;
+  padding: 24px 16px;
+  border: var(--rule) dashed var(--line-soft);
+}
+
+/* topbar: stays crisp when content scrolls under it */
+.topbar {
+  box-shadow: 0 4px 0 var(--bg);
+}
+
+/* disabled icon buttons: hatched instead of washed-out */
+.icon-btn:disabled,
+.composer-file-btn:disabled,
+.composer-mic-btn:disabled {
+  opacity: 1;
+  color: var(--faint);
+  border-color: var(--line-soft);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg) 0 4px,
+    var(--subtle) 4px 8px
+  );
+}
+.send-btn:disabled,
+.compare-btn:disabled,
+.tool-run:disabled {
+  opacity: 1;
+  background: var(--subtle);
+  border-color: var(--line-soft);
+  color: var(--faint);
+}
+
+/* active nav: caret + tab keep accent bar visible on inverted bg */
+.view-switch button.active::after {
+  background: var(--accent);
+}
+
+/* print: clean ink-only output */
+@media print {
+  .topbar,
+  .composer-wrap,
+  .workspace-footer,
+  .mega-menu,
+  .overview-stats {
+    display: none !important;
+  }
+  .message {
+    animation: none;
+    break-inside: avoid;
+  }
+}
+
+/* --- Reduced motion: keep the layout, drop all movement --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
